@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results | AutoSeam</title>
+<meta name="description" content="AutoSeam — UC Berkeley EECS C106A Team 17 final project report">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script defer src="script.js"></script>
+</head>
+<body class="page-results">
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="site-header"><div class="header-inner"><a class="brand" href="index.html">Auto<span>Seam</span><span class="brand-mark" aria-hidden="true"></span></a><div class="course">EECS C106A <span>·</span> Team 17</div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div><nav class="nav-inner" id="nav" aria-label="Report sections"><a href="index.html">Introduction</a><a href="design.html">Design</a><a href="implementation.html">Implementation</a><a href="results.html" aria-current="page">Results</a><a href="conclusion.html">Conclusion</a><a href="team.html">Team</a><a href="materials.html">Additional materials</a></nav></div></header>
+<main id="report">
+<div class="shell"><div class="page-title"><h1>Results</h1></div>
+<div class="report-grid with-toc"><article class="report-copy">
+<p>Our team developed AutoSeam, an autonomous multi-robot sewing system capable of picking up and positioning fabric for sewing with a conventional sewing machine. We successfully demonstrated the complete sewing sequence on physical hardware, allowing the system to operate from a single command without human intervention after the initial setup.</p>
+<p>AutoSeam integrated computer vision, inverse kinematics, coordinated robotic manipulation, and sewing-machine control to automate the sewing process. Using the RealSense camera, we coordinated two SO-101 robotic arms to manipulate the fabric, while a separate robotic mechanism controlled the sewing machine’s foot pedal. We also developed a MuJoCo simulation to explore reachability, inverse kinematics, and candidate motions before testing on physical hardware.</p>
+<p>Although we completed the sewing process using our system, its repeatability was limited by fabric deformation, grasping accuracy, lighting conditions, and alignment underneath the presser foot. Through several iterations and modifications of our hardware and software, we improved the system’s ability to perform these tasks smoothly. Cycle time and overall success rate have not yet been measured.</p>
+<h2 id="video-demonstration"><strong>Video demonstration</strong></h2>
+<div class="video-item"><div class="video-frame"><iframe loading="lazy" src="https://drive.google.com/file/d/1xl4oAQ1ReF8Ffx533IhYnQghrlXNSsdc/preview" title="Watch the AutoSeam demonstration" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div><p class="video-link"><a href="https://docs.google.com/file/d/1xl4oAQ1ReF8Ffx533IhYnQghrlXNSsdc/preview" target="_blank" rel="noopener">Watch the AutoSeam demonstration <span aria-hidden="true">↗</span></a></p></div>
+<p><span class="source-note">[BEFORE PUBLICATION: verify that graders can view the video and that it explains the project purpose as well as showing operation.]</span></p>
+<figure><img loading="lazy" src="assets/autoseam-setup.png" width="1536" height="1024" alt="Final AutoSeam robotic sewing setup" decoding="async"><figcaption>Figure 1 Final AutoSeam setup, consisting of two SO-101 robotic arms, a Janome sewing machine, RealSense camera, and a robotic pedal mechanism</figcaption></figure>
+<h2 id="tasks-our-project-successfully-performed"><strong>Tasks Our Project Successfully Performed</strong></h2>
+<h3 id="camera-calibration-and-fabric-localization"><u>Camera Calibration And Fabric Localization</u></h3>
+<p>We calibrated the Intel RealSense D405 depth camera with respect to each robotic arm using homogeneous transformations fitted from calibration observations. By detecting AprilTags and cloth edges, we could determine the fabric’s position and orientation and transform the desired grasping points from the camera frame into each robot’s base frame.</p>
+<p>The final recorded calibration fit residuals were 0.9 mm for the left arm and 4.5 mm for the right arm, both below the 8 mm acceptance threshold. These are fitting residuals, not independently measured end-effector positioning errors.</p>
+<h3 id="coordinated-fabric-grasping-and-lifting"><u>Coordinated Fabric Grasping And Lifting</u></h3>
+<p>Using inverse kinematics, we calculated the joint configurations required for both robotic arms to approach opposite edges of the fabric. Both grippers simultaneously closed and lifted the fabric before moving outward to maintain tension and minimize folding.</p>
+<p>Initially, we had difficulty tensioning the cotton without stretching or folding it during manipulation. Switching to white denim provided greater stiffness and visual contrast, making fabric detection and manipulation easier in our setup.</p>
+<figure><img loading="lazy" src="assets/fabric-top-view.png" width="1448" height="1086" alt="Top-down view of the sewing machine, fabric, and robotic arms" decoding="async"><figcaption>Figure 2. Top-down view of the robotic arms and AprilTag-equipped fabric before grasping and manipulation</figcaption></figure>
+<h3 id="fabric-alignment-and-placement"><u>Fabric Alignment And Placement</u></h3>
+<p>Using the AprilTag attached to the sewing machine as a reference frame, we could determine the needle’s position relative to the arms. Both robotic arms then followed the coordinated trajectories to transport the fabric underneath the presser foot while maintaining its tension.</p>
+<p>This was one of the most challenging tasks in our process because even small errors in grasping or positioning could misalign the fabric or cause it to catch underneath the presser foot.</p>
+<h3 id="presser-foot-manipulation"><u>Presser Foot Manipulation</u></h3>
+<p>After positioning and releasing the fabric, the right arm successfully operated the presser foot lever to secure the fabric.</p>
+<p>Workspace and arm-configuration limitations made approaching the lever difficult, so we implemented a predefined sequence of movements relative to the sewing machine’s AprilTag. The approach combined these taught waypoints with inverse kinematics and a final wrist rotation, allowing the arm to lower the lever before retracting from the sewing area.</p>
+<h3 id="automated-sewing-and-pedal-control"><u>Automated Sewing And Pedal Control</u></h3>
+<p>After lowering the presser foot and withdrawing the right arm, we controlled the sewing machine’s foot pedal using a separate robotic mechanism. A custom 3D-printed mount provided a more consistent pressing angle and helped make pedal actuation repeatable.</p>
+<p>After commanding the presser-foot motion and withdrawing the right arm, the program activated the sewing machine for five seconds using the pedal mechanism, allowing it to stitch a straight seam before automatically releasing the pedal. The program does not sense whether the presser foot has lowered, and seam quality was not quantitatively evaluated.</p>
+</article><aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#video-demonstration">Video demonstration</a><a href="#tasks-our-project-successfully-performed">Tasks Our Project Successfully Performed</a></nav></aside></div>
+<div class="page-nav" aria-label="Previous and next sections"><a class="page-prev" href="implementation.html"><span aria-hidden="true">←</span> Implementation</a><a class="page-next" href="conclusion.html">Conclusion <span aria-hidden="true">→</span></a></div><footer><div><a href="index.html" class="footer-name">AutoSeam</a><p>EECS C106A · Team 17</p></div><a href="https://github.com/jimmyhlee30/106a-so101" target="_blank" rel="noopener">Code repository ↗</a></footer>
+</div>
+</main>
+</body>
+</html>

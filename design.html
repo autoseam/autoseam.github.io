@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design | AutoSeam</title>
+<meta name="description" content="AutoSeam — UC Berkeley EECS C106A Team 17 final project report">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script defer src="script.js"></script>
+</head>
+<body class="page-design">
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="site-header"><div class="header-inner"><a class="brand" href="index.html">Auto<span>Seam</span><span class="brand-mark" aria-hidden="true"></span></a><div class="course">EECS C106A <span>·</span> Team 17</div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div><nav class="nav-inner" id="nav" aria-label="Report sections"><a href="index.html">Introduction</a><a href="design.html" aria-current="page">Design</a><a href="implementation.html">Implementation</a><a href="results.html">Results</a><a href="conclusion.html">Conclusion</a><a href="team.html">Team</a><a href="materials.html">Additional materials</a></nav></div></header>
+<main id="report">
+<div class="shell"><div class="page-title"><h1>Design</h1></div>
+<div class="report-grid with-toc"><article class="report-copy">
+<p>The robot had to start a seam on a sewing machine from one command, with no human help during a run.</p>
+<ol><li>Grasp opposite side edges of a flat piece of fabric and lift it.</li><li>Tension and position the fabric beneath the presser foot.</li><li>Release the fabric, lower the presser foot, clear the machine, and press the speed pedal.</li></ol>
+<h2 id="requirements"><strong>Requirements</strong></h2>
+<ul><li><u>Autonomous:</u> one command, with no hand-guided steps during a run.</li><li><u>Calibration and placement:</u> accept camera-to-arm calibration fits below an 8 mm residual threshold and place fabric without unintended contact with the machine. The fit threshold is not an independent measure of grasp accuracy.</li><li><u>Adaptability:</u> accommodate variations in cloth placement within the calibrated, reachable workspace, provided both grasp edges overhang the platform. Machine targets are referenced to AprilTag 9; camera or arm-base movement requires recalibration, and machine movement remains subject to reach and clearance constraints.</li></ul>
+<h2 id="chosen-design"><strong>Chosen Design</strong></h2>
+<p>Two SO-101 arms move the cloth, and a partial third arm presses the pedal. One overhead RealSense D405 finds the cloth, robot arms, and machine through AprilTags. A laptop plans every motion with Placo IK, and a Jetson Orin Nano runs the camera and the servo boards.</p>
+<figure><img loading="lazy" src="assets/system-design.png" width="1344" height="734" alt="Hardware and software connections between the laptop, Jetson, arms, and camera" decoding="async"></figure>
+<h2 id="one-run"><strong>One Run</strong></h2>
+<ol><li><u>Look:</u> cloth tags give each arm’s pinch point, and machine tag 9 gives the needle.</li><li><u>Pinch:</u> both arms swing their open jaws around the cloth’s side edges, one jaw under and one over, and close together.</li><li><u>Place:</u> lift and spread the fabric, then glide toward the machine at a configured clearance above the estimated needle bottom.</li><li><u>Sew:</u> release the fabric, use the right arm to lower the presser foot, withdraw the arm, and press the speed pedal for five seconds.</li></ol>
+<h2 id="design-choices-and-trade-offs"><strong>Design Choices And Trade-Offs</strong></h2>
+<div class="table-scroll" role="region" aria-label="Report table" tabindex="0"><table><thead><tr><th scope="col"><p><strong>Choice</strong></p></th><th scope="col"><p><strong>Why</strong></p></th><th scope="col"><p><strong>Trade-off</strong></p></th></tr></thead><tbody><tr><td><p>Overhead depth camera with AprilTags</p></td><td><p>One view of the cloth, wrists, and machine; layout fitting can recover some occluded markers.</p></td><td><p>Recalibrate after the camera moves. Works only on tagged cloth</p></td></tr><tr><td><p>Camera-based cloth targets</p></td><td><p>Adapts grasps to observed cloth placement within the reachable workspace.</p></td><td><p>Calibration and perception errors affect grasp placement; the lever approach is still taught.</p></td></tr><tr><td><p>Side-slide pinch</p></td><td><p>A flat cloth leaves no gap for a jaw</p></td><td><p>The cloth must overhang the platform by 2–3 cm</p></td></tr><tr><td><p>Laptop plans, Jetson handles I/O</p></td><td><p>Planning runs on the Mac; USB devices connect to the Jetson.</p></td><td><p>Network dependence can interrupt coordination between the Mac and Jetson.</p></td></tr><tr><td><p>Wrist flick for the lever, a 3-joint arm for the pedal</p></td><td><p>Operates existing machine controls without modifying the machine.</p></td><td><p>A taught lever approach and fixed pedal-angle setpoint require setup-specific tuning.</p></td></tr><tr><td><p>LeRobot instead of ROS 2</p></td><td><p>Direct LeRobot control simplified servo integration in our setup.</p></td><td><p>The implementation does not use ROS visualization or motion-planning tools.</p></td></tr></tbody></table></div>
+<h2 id="robustness-durability-and-efficiency"><strong>Robustness, Durability, And Efficiency</strong></h2>
+<h3 id="robustness"><u>Robustness</u></h3>
+<p>Missing cloth tags can be predicted when enough supporting observations remain visible. Machine targets are referenced to tag 9, and calibration fits above the acceptance threshold are rejected and recaptured. Testing exposed sensitivity to loose arm clamps, bright lighting, and a narrow placement clearance. We tuned the grip path to 2.4 cm above the estimated needle bottom.</p>
+<h3 id="durability"><u>Durability</u></h3>
+<p>The gripper never opens past 90° and receives a fixed additional squeeze command. Torque turns off after homing and shutdown, multi-waypoint moves run as one smooth path, and the machine is never modified. Arm clamps loosened during demo week, so mounts need regular checks.</p>
+<h3 id="efficiency"><u>Efficiency</u></h3>
+<p>One key press runs everything, both arms move at once, and one script recalibrates both arms. MuJoCo let us test reach and IK off the hardware, and LeRobot provided direct control of the servos. Cycle time and success rate are not yet measured.</p>
+</article><aside class="toc"><nav aria-label="On this page"><p>On this page</p><a href="#requirements">Requirements</a><a href="#chosen-design">Chosen Design</a><a href="#one-run">One Run</a><a href="#design-choices-and-trade-offs">Design Choices And Trade-Offs</a><a href="#robustness-durability-and-efficiency">Robustness, Durability, And Efficiency</a></nav></aside></div>
+<div class="page-nav" aria-label="Previous and next sections"><a class="page-prev" href="index.html"><span aria-hidden="true">←</span> Introduction</a><a class="page-next" href="implementation.html">Implementation <span aria-hidden="true">→</span></a></div><footer><div><a href="index.html" class="footer-name">AutoSeam</a><p>EECS C106A · Team 17</p></div><a href="https://github.com/jimmyhlee30/106a-so101" target="_blank" rel="noopener">Code repository ↗</a></footer>
+</div>
+</main>
+</body>
+</html>
