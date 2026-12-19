@@ -5,7 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Results | AutoSeam</title>
 <meta name="description" content="AutoSeam — UC Berkeley EECS C106A Team 17 final project report">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=demo-layout-3">
+<style>
+  /* Keep the demonstration layout with the page so a cached stylesheet cannot break the two-column presentation. */
+  #autoseam-demo-videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+    max-width: 860px;
+    margin: 24px 0 36px;
+    align-items: stretch;
+  }
+  #autoseam-demo-videos .demo-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #d9d9d2;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(24, 44, 66, .07);
+  }
+  #autoseam-demo-videos .demo-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 520px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 10px;
+    background: #111820;
+  }
+  #autoseam-demo-videos .demo-player iframe,
+  #autoseam-demo-videos .demo-player video {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 10px;
+    object-fit: contain;
+    background: #111820;
+  }
+  #autoseam-demo-videos .video-link { margin: 0 !important; padding: 10px 3px 2px; }
+</style>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script defer src="script.js"></script>
 </head>
@@ -19,7 +68,7 @@
 <p>AutoSeam integrated computer vision, inverse kinematics, coordinated robotic manipulation, and sewing-machine control to automate the sewing process. Using the RealSense camera, we coordinated two SO-101 robotic arms to manipulate the fabric, while a separate robotic mechanism controlled the sewing machine’s foot pedal. We also developed a MuJoCo simulation to explore reachability, inverse kinematics, and candidate motions before testing on physical hardware.</p>
 <p>Although we completed the sewing process using our system, its repeatability was limited by fabric deformation, grasping accuracy, lighting conditions, and alignment underneath the presser foot. Through several iterations and modifications of our hardware and software, we improved the system’s ability to perform these tasks smoothly. Cycle time and overall success rate have not yet been measured.</p>
 <h2 id="video-demonstration"><strong>Video demonstration</strong></h2>
-<div class="demo-grid">
+<div class="demo-grid" id="autoseam-demo-videos">
   <div class="demo-card">
     <div class="demo-player"><iframe loading="lazy" src="https://drive.google.com/file/d/1xl4oAQ1ReF8Ffx533IhYnQghrlXNSsdc/preview" title="AutoSeam original final demonstration" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>
     <p class="video-link"><a href="https://drive.google.com/file/d/1xl4oAQ1ReF8Ffx533IhYnQghrlXNSsdc/view" target="_blank" rel="noopener">Original demonstration <span aria-hidden="true">↗</span></a></p>
