@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction | AutoSeam</title>
+<meta name="description" content="AutoSeam — UC Berkeley EECS C106A Team 17 final project report">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script defer src="script.js"></script>
+</head>
+<body class="page-introduction">
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="site-header"><div class="header-inner"><a class="brand" href="index.html">Auto<span>Seam</span><span class="brand-mark" aria-hidden="true"></span></a><div class="course">EECS C106A <span>·</span> Team 17</div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div><nav class="nav-inner" id="nav" aria-label="Report sections"><a href="index.html" aria-current="page">Introduction</a><a href="design.html">Design</a><a href="implementation.html">Implementation</a><a href="results.html">Results</a><a href="conclusion.html">Conclusion</a><a href="team.html">Team</a><a href="materials.html">Additional materials</a></nav></div></header>
+<main id="report">
+<div class="shell"><section class="hero"><div class="hero-copy"><p class="course-kicker">EECS C106A · Team 17</p><h1>Auto<span>Seam</span></h1><div class="hero-actions"><a class="primary-link" href="results.html#video-demonstration">Watch the AutoSeam demonstration <span aria-hidden="true">↗</span></a><a class="secondary-link" href="design.html">Design <span aria-hidden="true">→</span></a></div></div><div class="hero-image"><img fetchpriority="high" src="assets/autoseam-setup.png" width="1536" height="1024" alt="Final AutoSeam robotic sewing setup" decoding="async"></div></section>
+<div class="report-grid "><article class="report-copy"><h2 class="page-heading">Introduction</h2>
+<p>We sought to create an automated system to stitch a seam through a piece of cloth, by using robot arms to manipulate fabric and feed it through a sewing machine. We thought this was particularly impactful, as it would serve as a proof of concept to address a larger issue: that sewing still relies on people to guide fabric through a sewing machine. Because of this, several clothing companies outsource manufacturing to clothing manufacturers abroad, who underpay their workers. If this was automated, manufacturing could be onshored, and it would reduce the need for manual labor.</p>
+<p>This project also allowed us to apply concepts we learned in class to a new issue: working with compliant material. We had to develop a strategy for getting our system to reliably recognize the cloth, stretch the cloth taut so that we could position it within a narrow gap (under the sewing machine’s presser foot), and grip the cloth with enough force to ensure it didn’t slip. We also had to design around other tasks: getting the presser foot down before turning on the machine, and pressing the foot pedal down with the right pressure to turn the sewing machine on at the right speed. There were also several problems we had to solve on the hardware end since we used a custom setup: we needed to set up a reliable way to power the system and have each part operate in coordination with one another (electronics setup).</p>
+</article></div>
+<div class="page-nav" aria-label="Previous and next sections"><span></span><a class="page-next" href="design.html">Design <span aria-hidden="true">→</span></a></div><footer><div><a href="index.html" class="footer-name">AutoSeam</a><p>EECS C106A · Team 17</p></div><a href="https://github.com/jimmyhlee30/106a-so101" target="_blank" rel="noopener">Code repository ↗</a></footer>
+</div>
+</main>
+</body>
+</html>
