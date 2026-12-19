@@ -137,3 +137,47 @@ footer > a { font-weight: 550; text-decoration: none; }
 }
 @media (max-width: 370px) { .course { display: none; } .hero-copy { padding-inline: 20px; } .primary-link { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Team profiles – keep the portraits and original bios aligned. */
+.page-team .team-member {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+.page-team .team-headshot {
+  display: block;
+  width: 164px;
+  height: 164px;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: #edf0f3;
+}
+.page-team .team-headshot-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 37px;
+  font-weight: 650;
+  letter-spacing: -.05em;
+}
+.page-team .team-bio h2 {
+  margin: 0 0 12px;
+  padding: 0;
+  border-top: 0;
+  font-size: 25px;
+  line-height: 1.25;
+}
+.page-team .team-bio p:last-child { margin-bottom: 0; }
+@media (max-width: 850px) {
+  .page-team .team-member { grid-template-columns: 130px minmax(0, 1fr); gap: 20px; }
+  .page-team .team-headshot { width: 130px; height: 130px; }
+}
+@media (max-width: 520px) {
+  .page-team .team-member { grid-template-columns: 1fr; gap: 14px; padding: 24px 0; }
+  .page-team .team-headshot { width: 140px; height: 140px; }
+}
